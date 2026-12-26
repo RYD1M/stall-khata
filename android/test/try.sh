@@ -25,11 +25,16 @@ find_words() {
 }
 tap() { local p; p=$(find_words "$1") || stop "$1"; echo "tap $1 at $p"; adb shell input tap $p; sleep 1; }
 
-adb install -r StallKhata.apk || exit 1
+began=$SECONDS
+done_() { echo "$1 after $((SECONDS - began)) s" | say notice "Step"; }
+done_ 'The phone is on'
+timeout 90 adb install -r StallKhata.apk || { echo 'It could not be installed in time' | say error 'Install'; exit 1; }
+done_ 'Installed'
 adb shell pm grant $app android.permission.RECORD_AUDIO
 adb logcat -c
-adb shell am start -W -n $app/.MainActivity
-find_words 'Set up your stall' 30 >/dev/null || stop 'Set up your stall'
+timeout 40 adb shell am start -W -n $app/.MainActivity | say notice 'Started'
+sleep 6; t=$SECONDS; look | wc -c | sed "s/\$/ letters read from the screen in $((SECONDS - t)) s/" | say notice 'Screen'
+find_words 'Set up your stall' 15 >/dev/null || stop 'Set up your stall'
 shot 1-start
 tap '"Start"'
 find_words 'Add your items' >/dev/null || stop 'Add your items'
