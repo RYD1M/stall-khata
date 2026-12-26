@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the app on the pretend phone, sets up a stall, adds an item, sells one, starts the voice, and looks for crashes.
+# Emulator test: installs the app, completes setup, adds and sells an item, starts the microphone, and checks for crashes.
 set -uo pipefail
 mkdir -p shots
 app=app.stallkhata
@@ -11,7 +11,7 @@ words() { look | tr '>' '\n' | grep -oE '(text|content-desc)="[^"]+"' | sort -u 
 stop() {
   shot stopped
   words | say error "On the screen when it stopped: $1"
-  adb logcat -d | grep -E 'AndroidRuntime|chromium|WebView|stallkhata' | grep -vE 'ProfileInstaller|nativeloader' | tail -25 | cut -c1-220 | say error "The phone's log"
+  adb logcat -d | grep -E 'AndroidRuntime|chromium|WebView|stallkhata' | grep -vE 'ProfileInstaller|nativeloader' | tail -25 | cut -c1-220 | say error 'Device log'
   exit 1
 }
 # Waits until the words are on the screen, then gives the middle of them.
@@ -27,7 +27,7 @@ tap() { local p; p=$(find_words "$1") || stop "$1"; echo "tap $1 at $p"; adb she
 
 began=$SECONDS
 done_() { echo "$1 after $((SECONDS - began)) s" | say notice "Step"; }
-done_ 'The phone is on'
+done_ 'Emulator ready'
 timeout 90 adb install -r StallKhata.apk || { echo 'It could not be installed in time' | say error 'Install'; exit 1; }
 done_ 'Installed'
 adb shell pm grant $app android.permission.RECORD_AUDIO
@@ -53,8 +53,8 @@ shot 5-sold
 tap 'Speak a sale'
 sleep 12
 shot 6-listening
-words | say notice 'After tapping the mic'
+words | say notice 'Screen after starting the microphone'
 adb logcat -d > shots/log.txt
 if grep -E 'FATAL EXCEPTION|Uncaught|offline-ai' shots/log.txt | grep -E "$app|chromium|AndroidRuntime"; then stop 'a crash'; fi
 adb shell pidof $app || stop 'the app is not running any more'
-echo "The pretend phone is happy" | say notice 'Pretend phone'
+echo 'Emulator test passed' | say notice 'Result'

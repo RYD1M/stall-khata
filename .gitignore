@@ -1,10 +1,11 @@
-# The owner's own voice recordings and notes never leave this computer.
+# Local files
 voice-reports/
 CLAUDE.md
+NOTES.md
 .claude/
 *.wav
 *.xlsx
-# Keys and build output
+# Signing keys and build output
 *.jks
 *.keystore
 *.b64

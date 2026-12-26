@@ -1,4 +1,4 @@
-# Every push to main puts the web app online, and builds and tries out the Android app.
+# Deploys the web app, then builds, tests and releases the Android app.
 name: Publish
 on:
   push: { branches: [main] }
@@ -36,18 +36,18 @@ jobs:
         env: { KEY: '${{ secrets.KEYSTORE_BASE64 }}' }
         run: |
           if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; echo "KEYSTORE_FILE=$RUNNER_TEMP/key.jks" >> "$GITHUB_ENV"
-          else echo "::warning::No signing key yet, so this build is only for trying out and is not released."; fi
+          else echo "::warning::No signing key is configured, so this build is not released."; fi
       - name: Build
         env: { KEYSTORE_PASSWORD: '${{ secrets.KEYSTORE_PASSWORD }}' }
         run: |
           gradle -p android assembleRelease --no-daemon
           cp android/app/build/outputs/apk/release/app-release.apk StallKhata.apk
           ls -l StallKhata.apk
-      - name: Allow the pretend phone
+      - name: Enable hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Try it on a pretend phone
+      - name: Emulator test
         timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
