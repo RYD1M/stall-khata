@@ -46,7 +46,7 @@ python tools/serve.py
 | `tests/` | Automated tests |
 | `tools/` | Development server and asset scripts |
 
-Every push to `main` deploys the web app and builds and tests the Android app with GitHub Actions.
+Every push to `main` updates the web app on GitHub Pages, and builds and tests the Android app with GitHub Actions.
 
 ## Credits
 
