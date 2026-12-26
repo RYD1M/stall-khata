@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>As in the Android app</title>
+<script>
+// The app as it runs inside android/: no online voice, no service worker, files saved through the phone. saved: what the phone was given.
+window.StallPhone = { save(name, type, base64) { window.saved = { name, type, size: atob(base64).length, start: atob(base64).slice(0, 2) }; setTimeout(() => window.stallSaved(window.phoneSays ?? true), 50); } };
+fetch('../app/index.html').then((r) => r.text()).then((page) => { document.open(); document.write(page.replace('<head>', '<head><base href="/app/">')); document.close(); });
+</script>

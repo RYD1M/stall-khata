@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.onnx binary
+*.onnx.1 binary
+*.onnx.2 binary
+*.wasm binary
+*.png binary

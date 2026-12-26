@@ -1,0 +1,14 @@
+# The owner's own voice recordings and notes never leave this computer.
+voice-reports/
+CLAUDE.md
+.claude/
+*.wav
+*.xlsx
+# Keys and build output
+*.jks
+*.keystore
+*.b64
+android/.gradle/
+android/build/
+android/app/build/
+__pycache__/

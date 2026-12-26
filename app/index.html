@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Stall Khata</title>
+<meta name="description" content="Sales, stock, credit and profit for a small stall. Works without internet.">
+<meta name="theme-color" content="#9b1c2e">
+<meta name="apple-mobile-web-app-title" content="Stall Khata">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><strong id="shop">Stall Khata</strong><button data-do="settings">Settings</button></header>
+<main id="main"></main>
+<footer>
+  <section id="cartbar" aria-label="This sale" hidden></section>
+  <form id="composer" hidden>
+    <ul id="heard" aria-label="Heard so far" aria-live="polite" hidden></ul>
+    <select id="lang" aria-label="Voice language"></select>
+    <input id="say" aria-label="Speak or type a sale" placeholder="Speak or type a sale" autocomplete="off" enterkeyhint="go" aria-describedby="sayWhy">
+    <button type="button" id="mic" data-do="mic" aria-label="Speak a sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="talk" d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path class="halt" d="M7 7h10v10H7z"/></svg></button>
+    <button class="add">Add</button>
+    <p id="sayWhy" class="error" role="alert" hidden></p>
+  </form>
+  <nav aria-label="Main">
+    
+    <button data-tab="sell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.5 10h-13zM8 10l3-6M16 10l-3-6"/></svg>Sell</button>
+    <button data-tab="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Products</button>
+    <button data-tab="credit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Baki</button>
+    <button data-tab="money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Money</button>
+  
+  </nav>
+</footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

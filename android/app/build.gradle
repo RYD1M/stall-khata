@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+// The web app is the only source. Its version number is the one in app/sw.js.
+def web = file('../../app')
+def number = (new File(web, 'sw.js').text =~ /const VERSION = 'v(\d+)'/)[0][1] as int
+
+android {
+    namespace 'app.stallkhata'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.stallkhata'
+        minSdk 26
+        targetSdk 35
+        versionCode number
+        versionName "$number"
+    }
+    sourceSets.main.assets.srcDirs = [web]
+    // Every update must be signed with the same key, or phones refuse it. The key is never part of the project.
+    def key = System.getenv('KEYSTORE_FILE')
+    signingConfigs { if (key) release { storeFile file(key); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias 'stall-khata'; keyPassword System.getenv('KEYSTORE_PASSWORD') } }
+    buildTypes { release { minifyEnabled false; signingConfig key ? signingConfigs.release : signingConfigs.debug } }
+    lint { checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
