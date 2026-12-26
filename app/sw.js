@@ -1,5 +1,5 @@
 // Keeps a full copy of the app on the phone. Change VERSION whenever any app file changes.
-const VERSION = 'v41';
+const VERSION = 'v42';
 const CACHE = `stall-khata-${VERSION}`;
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/app.js', 'js/store.js', 'js/voice.js', 'js/offline-voice.js', 'js/ai-worker.js', 'js/mic-worklet.js', 'js/parser.js', 'js/learn.js', 'js/numbers.js', 'js/sound.js', 'js/goods.js', 'js/expected.js', 'js/report.js',
   'js/calc.js', 'js/export.js', 'js/xlsx.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];

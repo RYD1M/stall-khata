@@ -1240,8 +1240,9 @@ function backupTip() {
 let installer = null;
 addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); installer = ev; if (!sheet.open && state.settings.ready) draw(); });
 addEventListener('appinstalled', () => { installer = null; if (!sheet.open) draw(); toast('Installed. Open it from your home screen.'); });
-/** On GitHub the Android app is next to this page: user.github.io/project. */
-const APK = (() => { const [, user] = /^([\w-]+)\.github\.io$/.exec(location.hostname) ?? [], project = location.pathname.split('/')[1]; return user && project ? `https://github.com/${user}/${project}/releases/latest/download/StallKhata.apk` : ''; })();
+/** On GitHub the Android app is next to this page: user.github.io/project. Shown only once there is a release to download. */
+const ANDROID_RELEASED = false;
+const APK = (() => { const [, user] = /^([\w-]+)\.github\.io$/.exec(location.hostname) ?? [], project = location.pathname.split('/')[1]; return ANDROID_RELEASED && user && project ? `https://github.com/${user}/${project}/releases/latest/download/StallKhata.apk` : ''; })();
 function installTip() {
   if (PHONE || INSTALLED) return '';
   const android = /Android/i.test(navigator.userAgent) && APK;

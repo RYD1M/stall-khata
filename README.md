@@ -2,7 +2,9 @@
 
 A sales notebook for small stalls. Say or tap a sale, and it is counted, totalled and saved, with or without internet.
 
-**[Open the web app](https://ryd1m.github.io/stall-khata/)** · **[Download for Android](https://github.com/RYD1M/stall-khata/releases)**
+**[Open the web app](https://ryd1m.github.io/stall-khata/)**
+
+It runs in the browser and can be installed on a phone or computer from there.
 
 ## Features
 
