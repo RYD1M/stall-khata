@@ -3,6 +3,9 @@
 An offline web app for small stalls: sales, stock, credit (baki / udhaar), expenses, profit, and Excel export.
 Plain HTML, CSS and JavaScript. No build step and no outside libraries.
 
+- **Open it in a browser:** https://ryd1m.github.io/stall-khata/ (it can be installed from there and then works without internet)
+- **Android app:** [the newest release](https://github.com/RYD1M/stall-khata/releases/latest)
+
 ## Run on this computer
 
     python tools/serve.py
